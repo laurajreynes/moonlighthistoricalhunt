@@ -1,6 +1,6 @@
 'use client'
 import React, { useState, useEffect, useRef } from 'react';
-import { Navigation2, Check, Lightbulb, Flame, Sun, Snowflake, Thermometer, MapPin } from 'lucide-react';
+import { Navigation2, Check, Lightbulb, Flame, Sun, Snowflake, Thermometer, MapPin, Camera } from 'lucide-react';
 
 // Two sounds play: one when a stop is found, one when the hunt is finished.
 // (The folder is "Sounds" with a capital S. A lowercase path works on a Mac and fails on Vercel.)
@@ -189,7 +189,10 @@ reflecting calm in the mountain air's domain`,
     hint: `Pass back through the gate with open eyes,
 To the arts center under mountain skies.
 Seek the mural with paints and clay,
-A vibrant story on display.`,
+A vibrant story on display.
+Take a selfie where history's bright,
+And celebrate Black Mountain's light.`,
+    selfie: true, // shows the hashtag line once this stop is found
     location: { lat: 35.61619222494764, lng: -82.32149409841998 },
     fact: "The 'Community' mural, painted in 2019 by Scott Allred and Jeremy Russell, beautifully captures Black Mountain's vibrant history. Depicting scenes of painting, pottery, and daily life, this artwork honors the town's rich cultural heritage.",
     historicalHint: "The Arts Center building itself was once the town hall, a hub of civic life before becoming a creative center."
@@ -386,6 +389,7 @@ const HistoricalHunt = () => {
         setDistance(null);
         setLastDistance(null);
         setShowHint(false);
+        setTagCopied(false); // so "Copied" from the mural's hashtag does not carry over to the finish screen
       } else {
         setFoundLocations([...foundLocations, currentLocation]);
       }
@@ -585,6 +589,18 @@ const HistoricalHunt = () => {
               <p className="mt-3 text-[16.5px] leading-[1.55] text-cream">
                 {currentClue.fact}
               </p>
+              {currentClue.selfie && (
+                <p className="mt-4 flex items-start gap-2 border-t border-line pt-4 text-[15.5px] leading-[1.45] text-creamdim">
+                  <Camera className="mt-[3px] h-4 w-4 shrink-0 text-gold" />
+                  <span>
+                    Posting your selfie? Use{' '}
+                    <button onClick={copyTag} className="font-bold text-gold underline underline-offset-4">
+                      #MoonlightMountainEscape
+                    </button>
+                    {tagCopied && <span className="ml-2 text-[14px] text-pasture">Copied</span>}
+                  </span>
+                </p>
+              )}
               {currentLocation < locations.length - 1 && (
                 <button
                   onClick={moveToNextLocation}
