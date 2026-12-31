@@ -350,6 +350,7 @@ const HistoricalHunt = () => {
     const [confirmSkip, setConfirmSkip] = useState(false);
     const [gpsError, setGpsError] = useState(null);  // 'denied' or 'unsupported'
     const [tagCopied, setTagCopied] = useState(false);
+    const [returns, setReturns] = useState(0);       // times the guest has come back to the page
     const stopRef = useRef(0);      // the stop the phone's readings are measured against
     const posRef = useRef(null);    // the phone's latest position
     const foundRef = useRef(null);  // the "Location Found!" card, so the page can jump to it
@@ -393,7 +394,8 @@ const HistoricalHunt = () => {
       saveProgress({ started, currentLocation, foundLocations, skippedLocations, reached });
     }, [loaded, started, currentLocation, foundLocations, skippedLocations, reached]);
 
-    // GPS tracking. One listener runs for the whole hunt, starting after the guest taps Start.
+    // GPS tracking. One listener runs while the hunt is open, starting after the guest taps Start.
+    // (It used to be torn down and started again on every single reading.)
     useEffect(() => {
       if (!started || isFinished) return;
       if (!navigator.geolocation) {
@@ -431,7 +433,15 @@ const HistoricalHunt = () => {
       return () => {
         navigator.geolocation.clearWatch(watchId);
       };
-    }, [started, isFinished]);
+    }, [started, isFinished, returns]);
+
+    // Coming back to the page (after Maps, a text, or a locked screen) starts a fresh listener,
+    // because some phones let the old one go quiet while the page is in the background.
+    useEffect(() => {
+      const onShow = () => { if (document.visibilityState === 'visible') setReturns((n) => n + 1); };
+      document.addEventListener('visibilitychange', onShow);
+      return () => document.removeEventListener('visibilitychange', onShow);
+    }, []);
 
     // The first tap anywhere gets the sounds ready (phones block sound until then)
     useEffect(() => {
@@ -686,7 +696,10 @@ const HistoricalHunt = () => {
                   If an iPhone doesn't ask: open Settings, then Privacy &amp; Security, then Location Services.
                   Turn Location Services on, tap Safari Websites, and choose While Using the App.
                 </li>
-                <li>If an Android phone doesn't ask: turn on Location in Settings and allow location for your browser.</li>
+                <li>
+                  If an Android phone doesn't ask: tap the icon to the left of the web address, then Permissions, and allow Location.
+                  Also check that Location is turned on in the phone's Settings.
+                </li>
               </ol>
               <button
                 onClick={() => window.location.reload()}
