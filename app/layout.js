@@ -1,4 +1,5 @@
 import { Alegreya, Alegreya_Sans } from "next/font/google";
+import VisitCounter from "./components/visit-counter";
 import "./globals.css";
 
 const display = Alegreya({
@@ -14,6 +15,7 @@ const body = Alegreya_Sans({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://moonlighthistoricalhunt.vercel.app"),
   title: "Black Mountain Historical Hunt | Moonlight Mountain Escape",
   description:
     "A scavenger hunt through the history of Black Mountain and Montreat, from Moonlight Mountain Escape.",
@@ -28,6 +30,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${display.variable} ${body.variable} font-body antialiased`}>
         {children}
+        <VisitCounter />
       </body>
     </html>
   );
