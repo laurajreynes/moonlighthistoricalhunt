@@ -201,10 +201,12 @@ And celebrate Black Mountain's light.`,
     hint: `To complete your hunt with a tasty dine,
 Visit a spot with history's sign.
 Flat Creek's flood once swept the land,
-But this 1907 home still stands.`,
+But this 1907 home still stands.
+Now at Louise's Kitchen, warm and sweet,
+Savor a bite where past and present meet.`,
     location: { lat: 35.6146687732417, lng: -82.32029863850495 },
     fact: "On July 16, 1916, Flat Creek flooded much of Black Mountain after more than 22 inches of rain fell in just 24 hours. Mayor George Washington Stepp's two-story Queen Anne-style home, built in 1907, remarkably escaped destruction.",
-    historicalHint: "This Queen Anne-style home belonged to Mayor Stepp, who led the town through the devastating flood of 1916."
+    historicalHint: "This Queen Anne-style home belonged to Mayor Stepp, who led the town through the devastating flood of 1916. Today it is Louise's Kitchen, at 115 Black Mountain Avenue, a short walk from the depot where you started."
   }
 ];
 
