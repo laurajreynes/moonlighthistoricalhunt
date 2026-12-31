@@ -73,7 +73,7 @@ const locations = [
     hint: "Start where the railroad changed it all. By the old depot, standing tall. Chugging trains gave birth to a place so fine, A mountain gem formed by the railroad line. Near the caboose, a marker stands to see, —One mile in each direction shaped our history.",
     location: { lat: 35.61567, lng: -82.32018 },
     fact: "In 1912, a devastating fire destroyed much of downtown Black Mountain, including the original train depot. When Southern Railway brought Asheville's firefighters by rail to help, it sparked a legacy of community resilience that shaped the town we see today.",
-    historicalHint: "This spot marked the mile point where trains would slow down entering town - a crucial railway junction that helped establish Black Mountain as a thriving mountain community."
+    historicalHint: "This spot marked where trains stop in town - a crucial railway junction that helped establish Black Mountain as a thriving mountain community."
   },
   {
     hint: "Step into yesteryear where mercantile thrived, a place where old-timey goods keep history alive. A wooden screen door squeaks out a welcome so clear, inside, some tools or a hidden souvenir calls out for you, dear.",
@@ -347,6 +347,17 @@ const HistoricalHunt = () => {
                 )}
               </div>
             )}
+          </div>
+
+          <div className="border-t border-gray-100 px-4 py-4 text-center">
+            <a
+              href="https://moonlightmountainescape.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium tracking-wide text-gray-500 hover:text-gray-800 transition-colors"
+            >
+              MoonlightMountainEscape.com
+            </a>
           </div>
         </div>
       </div>
