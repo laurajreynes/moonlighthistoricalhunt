@@ -1,4 +1,5 @@
 import { Alegreya, Alegreya_Sans } from "next/font/google";
+import VisitCounter from "./components/visit-counter";
 import "./globals.css";
 
 const display = Alegreya({
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${display.variable} ${body.variable} font-body antialiased`}>
         {children}
+        <VisitCounter />
       </body>
     </html>
   );

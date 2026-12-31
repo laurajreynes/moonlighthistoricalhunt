@@ -3,8 +3,7 @@ import { useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/next';
 
 // Counts visits for Laura with Vercel Web Analytics (no cookies).
-// NOT switched on yet: Web Analytics has to be enabled for this project in Vercel first.
-// Once it is, add <VisitCounter /> to app/layout.js, right after {children}.
+// Web Analytics was switched on for this project in Vercel on Dec 31, 2026.
 // Automated test browsers are left out, and so is the private setup page,
 // so the numbers are real guests on the hunt.
 export default function VisitCounter() {
