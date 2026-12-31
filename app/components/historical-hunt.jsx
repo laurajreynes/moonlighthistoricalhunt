@@ -355,6 +355,7 @@ const HistoricalHunt = () => {
     const posRef = useRef(null);    // the phone's latest position
     const foundRef = useRef(null);  // the "Location Found!" card, so the page can jump to it
     const wakeRef = useRef(null);   // keeps the screen awake during the hunt
+    const skipRef = useRef(null);   // the "Skip stop?" question, so it can be brought above the distance bar
 
     const lastStop = locations.length - 1;
     const currentClue = locations[currentLocation];
@@ -474,6 +475,13 @@ const HistoricalHunt = () => {
         foundRef.current.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
       }
     }, [reached, currentLocation]);
+
+    // The "Skip stop?" question opens below the clue. Bring it up above the pinned distance bar.
+    useEffect(() => {
+      if (!confirmSkip || !skipRef.current) return;
+      const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      skipRef.current.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+    }, [confirmSkip]);
 
     // The finish screen starts at the top of the page.
     useEffect(() => {
@@ -778,7 +786,7 @@ const HistoricalHunt = () => {
 
           {!isLocationFound && (
             confirmSkip ? (
-              <section className="mt-4 animate-rise rounded-[18px] border border-line bg-moss p-5">
+              <section ref={skipRef} className="mt-4 scroll-mb-28 animate-rise rounded-[18px] border border-line bg-moss p-5">
                 <p className="font-bold text-cream">Skip stop {currentLocation + 1}?</p>
                 <p className="mt-1 text-[15px] text-creamdim">You won't be able to come back to it.</p>
                 <div className="mt-4 flex gap-3">
