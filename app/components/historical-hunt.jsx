@@ -149,7 +149,7 @@ const locations = [
   {
     hint: "Pass through the gate, where the mountains rise, soft ripples shimmer beneath sunny skies where a quiet lake honors one woman's name reflecting calm in the mountain air's domain",
     location: { lat: 35.6471560859223, lng: -82.29908662083768 },
-    fact: "Lake Susan sits at the center of Montreat's peaceful retreat grounds. It is named for Susan Graham, who with her son Allen gave the money for the first stone and concrete dam in 1924. Her grandmother, mother, daughter and granddaughter were all named Susan too.",
+    fact: "Lake Susan sits at the center of Montreat's peaceful retreat grounds. It is named for Susan Graham, who with her son Allen gave the money for the first stone and concrete dam in 1924. The name Susan ran through five generations of her family.",
     historicalHint: "This serene spot has been the heart of Montreat since its early days, when it was created as part of the original retreat center design."
   },
   {
